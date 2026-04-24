@@ -1,0 +1,11 @@
+Initial commit: micro:bit mouse jiggler & doodler
+
+Bluetooth HID mouse for micro:bit v2 with five modes:
+Stop (anti-sleep), Circle, Square, Spiral, Drunk.
+
+- Delta-based circle/spiral math (absolute coords were the original bug)
+- Anti-sleep wiggle every ~30s in Stop, direction alternates
+- Auto-sleep after ~10min idle; wakes on any input
+- Per-mode LED glyphs, lazy repaint
+- Battery tuning: capped brightness, quiet boot, no serial
+- MakeCode extension manifest (pxt.json) for direct repo import

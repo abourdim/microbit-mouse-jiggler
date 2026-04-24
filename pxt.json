@@ -1,0 +1,37 @@
+{
+    "name": "microbit-mouse-jiggler",
+    "version": "1.0.0",
+    "description": "Bluetooth HID mouse jiggler & doodler for micro:bit v2.",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "microbit-bluetooth": "*",
+        "bluetooth-mouse": "github:bsiever/microbit-pxt-blehid"
+    },
+    "files": [
+        "main.ts",
+        "README.md"
+    ],
+    "testFiles": [],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj",
+    "yotta": {
+        "config": {
+            "microbit-dal": {
+                "bluetooth": {
+                    "enabled": 1,
+                    "open": 0,
+                    "whitelist": 1,
+                    "security_level": 2,
+                    "uart": 0,
+                    "event_service": 0,
+                    "device_info_service": 1,
+                    "advertising_interval": 200,
+                    "advertising_power": 7
+                }
+            }
+        }
+    }
+}

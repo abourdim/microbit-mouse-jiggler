@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readme — micro:bit Mouse Jiggler</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #59636e;
+    --border: #d1d9e0;
+    --code-bg: #f6f8fa;
+    --accent: #0969da;
+    --accent-bg: #ddf4ff;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #9198a1;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --accent: #4493f8;
+        --accent-bg: #132236;
+    }
+}
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+                 Helvetica, Arial, sans-serif;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 6rem;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 16px;
+}
+h1, h2, h3, h4 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .3em;
+    margin-top: 2em;
+    line-height: 1.25;
+}
+h1 { font-size: 2em; margin-top: 0; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.2em; border-bottom: none; }
+h4 { font-size: 1em; border-bottom: none; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+    background: var(--code-bg);
+    padding: .2em .4em;
+    border-radius: 6px;
+    font-size: 85%;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+                 "Liberation Mono", monospace;
+}
+pre {
+    background: var(--code-bg);
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 85%;
+    line-height: 1.45;
+}
+pre code { background: transparent; padding: 0; font-size: 100%; }
+table {
+    border-collapse: collapse;
+    margin: 1em 0;
+    display: block;
+    overflow-x: auto;
+}
+th, td {
+    border: 1px solid var(--border);
+    padding: .5em .75em;
+    text-align: left;
+}
+th { background: var(--code-bg); font-weight: 600; }
+blockquote {
+    border-left: .3em solid var(--border);
+    color: var(--muted);
+    margin: 1em 0;
+    padding: .3em 1em;
+}
+hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+ul, ol { padding-left: 2em; }
+li + li { margin-top: .2em; }
+.nav {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.nav a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<div class="nav"><strong>README</strong> · <a href="USER_GUIDE.html">User Guide</a> · <a href="PUSH.html">Push</a> · <a href="CHANGELOG.html">Changelog</a></div>
+<h1 id="microbit-mouse-jiggler-doodler">micro:bit Mouse Jiggler &amp; Doodler 🐭✨</h1>
+<p>A Bluetooth HID mouse built on the BBC micro:bit v2. Moves the cursor in
+circles, squares, spirals, or a convincing "drunk" random walk — plus an
+anti-sleep jiggle so your screen never locks.</p>
+<p>Part productivity theater, part geometry demo, part office prank kit.</p>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button A</td>
+<td>🛑 Stop (idle + anti-sleep wiggle)</td>
+</tr>
+<tr>
+<td>Button B</td>
+<td>⬛ Square</td>
+</tr>
+<tr>
+<td>Button A+B</td>
+<td>⭕ Circle</td>
+</tr>
+<tr>
+<td>Shake</td>
+<td>🌀 Spiral</td>
+</tr>
+<tr>
+<td>Logo touch</td>
+<td>🥴 Drunk (random walk)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setup">Setup</h2>
+<p>Full step-by-step in <strong><a href="USER_GUIDE.html">USER_GUIDE.md</a></strong> — covers MakeCode
+import, the critical pairing-mode toggle, flashing, and per-OS pairing.</p>
+<p>Short version:</p>
+<ol>
+<li>Import this repo into <a href="https://makecode.microbit.org/">MakeCode</a> via <strong>Import URL</strong>.</li>
+<li>Gear icon → Project Settings → turn <strong>"No Pairing Required"</strong> OFF and <strong>"JustWorks pairing"</strong> ON.</li>
+<li>Download the <code>.hex</code>, drop it on the <code>MICROBIT</code> USB drive.</li>
+<li>Pair the micro:bit as a Bluetooth mouse with your PC/Mac.</li>
+</ol>
+<h2 id="battery-tips">Battery tips</h2>
+<ul>
+<li>LED brightness is capped at 80/255.</li>
+<li>Display only repaints on mode change.</li>
+<li>Auto-sleeps after ~10 min in Stop mode.</li>
+<li>Drunk mode is the thirstiest — use sparingly on AAAs.</li>
+</ul>
+<h2 id="tunables">Tunables</h2>
+<p>Inside <code>main.ts</code>:</p>
+<ul>
+<li><code>steps</code> (36), <code>radius</code> (6) — circle resolution &amp; size</li>
+<li><code>spiralR</code> grows to 16 before resetting</li>
+<li>anti-sleep cadence: <code>600 × 50ms ≈ 30s</code></li>
+<li>auto-sleep threshold: <code>12000 × 50ms ≈ 10min</code></li>
+<li><code>LED_BRIGHT</code> (80) — drop to 40 for even longer runtime</li>
+</ul>
+<h2 id="disclaimer">Disclaimer</h2>
+<p>Not liable for missed Slack messages, suspicious managers, or cursors
+that develop a mind of their own. Use responsibly. Ish.</p>
+<h2 id="license">License</h2>
+<p>MIT — see <a href="LICENSE">LICENSE</a>.</p>
+</body>
+</html>
